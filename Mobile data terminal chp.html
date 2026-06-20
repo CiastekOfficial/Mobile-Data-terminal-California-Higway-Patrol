@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHP CAD & MDT System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0a1118;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #002244;
+            border-bottom: 3px solid #FFC72C;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chp-logo-img {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .brand-text h1 {
+            font-size: 1.5rem;
+            color: #FFC72C;
+            font-weight: bold;
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            color: #a0b2c6;
+            text-transform: uppercase;
+        }
+
+        .status-badge {
+            background-color: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .mdt-card {
+            background-color: #121e2a;
+            border-left: 5px solid #002244;
+            border-radius: 6px;
+            padding: 25px;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s, border-left-color 0.2s;
+        }
+
+        .mdt-card:hover {
+            transform: translateY(-5px);
+            border-left-color: #FFC72C;
+        }
+
+        .mdt-card h2 {
+            color: #FFC72C;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mdt-card p {
+            color: #cddee8;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .card-icon {
+            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 8px;
+            border-radius: 3px;
+            color: #8fa0b0;
+        }
+
+        .form-section {
+            background-color: #121e2a;
+            border: 2px solid #FFC72C;
+            border-top: 10px solid #002244;
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            scroll-margin-top: 20px;
+        }
+
+        .form-section h3 {
+            color: #FFC72C;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: #8fa0b0;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            background: #0a1118;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background-color: #002244;
+            color: #FFC72C;
+            border: 1px solid #FFC72C;
+            padding: 12px 20px;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #FFC72C;
+            color: #002244;
+        }
+
+        footer {
+            background-color: #060b10;
+            padding: 15px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.3);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <!-- Link do oficjalnego logotypu CHP w wersji PNG bez tła -->
+            <img class="chp-logo-img" src="https://upload.wikimedia.org/wikipedia/commons/1/14/Door_insignia_of_the_California_Highway_Patrol.png" alt="CHP Highway Patrol Logo">
+            <div class="brand-text">
+                <h1>California Highway Patrol</h1>
+                <p>Mobile Data Terminal & IT Management</p>
+            </div>
+        </div>
+        <div class="status-badge">MDC Testowanie</div>
+    </header>
+
+    <main>
+        <h2 class="section-title">CHP Report & Dispatch System</h2>
+        
+        <div class="grid-container">
+            <a href="#form-target" class="mdt-card">
+                <h2>Traffic Collision <span class="card-icon">CHP-180</span></h2>
+                <p>Obsługa kolizji, wypadków drogowych z ofiarami oraz dochodzenia i rekonstrukcje zdarzeń na autostradach.</p>
+            </a>
+            
+            <a href="#form-target" class="mdt-card">
+                <h2>DUI & Traffic Arrest <span class="card-icon">CVC-23152</span></h2>
+                <p>Raporty z zatrzymań kierowców pod wpływem alkoholu/środków odurzających oraz poważnych wykroczeń drogowych.</p>
+            </a>
+            
+            <a href="#form-target" class="mdt-card">
+                <h2>Commercial Vehicles <span class="card-icon">CHP-234</span></h2>
+                <p>Dokumentacja kontroli pojazdów ciężarowych, limitów wagowych, czasu pracy kierowców oraz stacji kontroli.</p>
+            </a>
+            
+            <a href="#form-target" class="mdt-card">
+                <h2>Highway Incident <span class="card-icon">CHP-Aist</span></h2>
+                <p>Pomoc unieruchomionym pojazdom, usuwanie zagrożeń z pasa ruchu oraz ogólne raporty z incydentów autostradowych.</p>
+            </a>
+            
+            <a href="#form-target" class="mdt-card">
+                <h2>Pursuit & BOLO <span class="card-icon">Code-3</span></h2>
+                <p>Rejestracja aktywnych pościgów, koordynacja blokad drogowych, użycie PIT Maneuver oraz rozsyłanie alertów.</p>
+            </a>
+        </div>
+
+        <div class="form-section" id="form-target">
+            <h3>Wypełnij zgłoszenie CAD</h3>
+            <form onsubmit="alert('Raport został pomyślnie przetworzony w systemie CAD!'); return false;">
+                <div class="form-group">
+                    <label>Wybierz typ raportu</label>
+                    <select id="formType">
+                        <option>TRAFFIC COLLISION (CHP-180)</option>
+                        <option>DUI & TRAFFIC ARREST (CVC-23152)</option>
+                        <option>COMMERCIAL VEHICLES (CHP-234)</option>
+                        <option>HIGHWAY INCIDENT (CHP-AIST)</option>
+                        <option>PURSUIT & BOLO (CODE-3)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Imię i nazwisko oficera oraz Number Badge</label>
+                    <input type="text" required placeholder="np. 4K-12 Ciastek">
+                </div>
+                <div class="form-group">
+                    <label>Lokalizacja zdarzenia (10-20)</label>
+                    <input type="text" required placeholder="np. Interstate 5, Southbound">
+                </div>
+                <div class="form-group">
+                    <label>Status / Kod operacji</label>
+                    <select>
+                        <option>Code 1 - brak sygnałów</option>
+                        <option>Code 2 - Sygnały świetlne</option>
+                        <option>Code 3 - Alarmowe (Sygnały świetlne i dźwiękowe)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Szczegóły i opis działań</label>
+                    <textarea rows="4" required placeholder="Wpisz przebieg interwencji..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Zatwierdź raport w terminalu</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 California Highway Patrol • Internal Records & Reporting System • Powered by Ciastek_official
+    </footer>
+</body>
+</html>
